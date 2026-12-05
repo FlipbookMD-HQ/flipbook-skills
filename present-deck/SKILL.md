@@ -23,7 +23,7 @@ A deck is a directory with `presentation.yml`, a directory with one `*.slide.md`
 
 ## Install
 
-`flipbook` comes from the npm package `flipbook-md` (CLI 0.4). It needs Node.js 20 or newer.
+`flipbook` comes from the npm package `flipbook-md` (CLI 0.5). It needs Node.js 20 or newer.
 
 ```bash
 npm install -g flipbook-md
@@ -41,19 +41,20 @@ The server binds to `127.0.0.1` and picks a free port. The command prints two UR
 
 | View | URL | What it shows |
 | --- | --- | --- |
-| Deck | `http://127.0.0.1:<port>/` | The slides for the room |
-| Announcer | `http://127.0.0.1:<port>/announcer` | The same slide, plus speaker notes |
+| Audience Player | `http://127.0.0.1:<port>/` | Full-bleed cinema stage with auto-hiding floating HUD (`Prev`/`Next`, `n / total`, `Play`/`Pause`, `G` grid, Presenter link, `F` fullscreen) |
+| Presenter View | `http://127.0.0.1:<port>/announcer` | Current slide, Up Next preview (or "End of presentation"), elapsed speaker timer (`Start`/`Pause`/`Reset`), wall clock, `A-`/`A+` notes, and slide jump strip |
 
-The two tabs stay on the same slide. Play in either tab and the other follows. Playback stops on the last slide and does not loop. The tab where Play was pressed owns the timer. Previous, next, Home, and End in either tab move both views.
+The two tabs stay in sync over `BroadcastChannel('flipbook-md')`. Play in either tab and the other follows. Playback stops on the last slide and does not loop. The tab where Play was pressed owns the timer. Previous, next, Home, End, and slide-jump clicks move both views.
 
 | Key | Action |
 | --- | --- |
 | → or Space | Next slide |
 | ← | Previous slide |
 | P | Play or pause |
+| G | Toggle slide overview grid |
 | Home / End | First or last slide |
 | F | Toggle fullscreen |
-| Esc | Leave fullscreen |
+| Esc | Close overview grid or leave fullscreen |
 
 Play is disabled on the last slide until you move back. Notes are not drawn on the audience slide. A slide with no notes says "No notes for this slide."
 
