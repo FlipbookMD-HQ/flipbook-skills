@@ -23,7 +23,7 @@ A deck is a directory with `presentation.yml`, a directory with one `*.slide.md`
 
 ## Install
 
-`flipbook` comes from the npm package `flipbook-md` (CLI 0.5). It needs Node.js 20 or newer.
+`flipbook` comes from the npm package `flipbook-md` (CLI 0.6). It needs Node.js 20 or newer.
 
 ```bash
 npm install -g flipbook-md
@@ -42,9 +42,9 @@ The server binds to `127.0.0.1` and picks a free port. The command prints two UR
 | View | URL | What it shows |
 | --- | --- | --- |
 | Audience Player | `http://127.0.0.1:<port>/` | Full-bleed cinema stage with auto-hiding floating HUD (`Prev`/`Next`, `n / total`, `Play`/`Pause`, `G` grid, Presenter link, `F` fullscreen) |
-| Presenter View | `http://127.0.0.1:<port>/announcer` | Current slide, Up Next preview (or "End of presentation"), elapsed speaker timer (`Start`/`Pause`/`Reset`), wall clock, `A-`/`A+` notes, and slide jump strip |
+| Presenter View | `http://127.0.0.1:<port>/announcer` | Current slide, Up Next preview (or "End of presentation"), elapsed speaker timer (`Start`/`Pause`/`Reset`), wall clock, `A-`/`A+` notes, laser pointer (`L`), live Q&A queue (`Highlight`/`Answer`/`Dismiss`), and slide jump strip |
 
-The two tabs stay in sync over `BroadcastChannel('flipbook-md')`. Play in either tab and the other follows. Playback stops on the last slide and does not loop. The tab where Play was pressed owns the timer. Previous, next, Home, End, and slide-jump clicks move both views.
+The two tabs stay in sync over `BroadcastChannel('flipbook-md')`. Play in either tab and the other follows. Playback stops on the last slide and does not loop. The tab where Play was pressed owns the timer. Previous, next, Home, End, laser pointer, Q&A, and slide-jump clicks move both views cleanly without touching `#slide` exports.
 
 | Key | Action |
 | --- | --- |
@@ -52,9 +52,11 @@ The two tabs stay in sync over `BroadcastChannel('flipbook-md')`. Play in either
 | ← | Previous slide |
 | P | Play or pause |
 | G | Toggle slide overview grid |
+| L | Toggle laser pointer in Presenter View |
+| Q | Toggle audience Q&A submission drawer |
 | Home / End | First or last slide |
 | F | Toggle fullscreen |
-| Esc | Close overview grid or leave fullscreen |
+| Esc | Close overview grid, Q&A drawer, or leave fullscreen |
 
 Play is disabled on the last slide until you move back. Notes are not drawn on the audience slide. A slide with no notes says "No notes for this slide."
 
