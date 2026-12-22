@@ -16,7 +16,7 @@ argument-hint: topic or content to explain
 
 Write the explanation as a Flipbook deck. The deliverable is files, not a long chat write-up. The topic can be anything the user names. Write it in the language they used, or in a language they name.
 
-Flipbook MD is a local tool that turns one folder of Markdown into slides in a browser. You do not need its source code. A deck is that folder. This contract is the `flipbook` CLI 0.4 (`flipbook-md` on npm). That CLI installs `@flipbook-md/core` 0.13. Flipbook Studio installs core 0.14. The slide files are the same in both.
+Flipbook MD is a local tool that turns one folder of Markdown into slides in a browser. You do not need its source code. A deck is that folder. This contract matches the installed `flipbook` CLI (`0.14.0`, `flipbook-md` on npm) and `@flipbook-md/core` (`0.24.0`). The slide files are the same in the CLI and Flipbook Studio.
 
 Show it with:
 

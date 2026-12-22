@@ -23,7 +23,7 @@ A deck is a directory with `presentation.yml`, a directory with one `*.slide.md`
 
 ## Install
 
-`flipbook` comes from the npm package `flipbook-md` (CLI 0.6). It needs Node.js 20 or newer.
+`flipbook` comes from the npm package `flipbook-md` (CLI 0.14.0). It needs Node.js 20 or newer.
 
 ```bash
 npm install -g flipbook-md
