@@ -1,0 +1,185 @@
+# Night drive: 18 bars and a last chord. Intro, groove, chorus with the tune, then an ending.
+# One bar is 4 beats, and the chords change every bar: Am, F, C, G.
+version: 1
+seed: 11
+duration: 43
+beatsPerBar: 4
+scale: { root: A2, mode: minor }
+tempo: [{ beat: 0, bpm: 108 }]
+
+sounds:
+  kick:
+    {
+      kind: additive,
+      partials: [2.5],
+      pitch: "30 * exp(-35 * t)",
+      envelope: { attack: 0.001, decay: 0.3, sustain: 0 },
+    }
+  snare:
+    {
+      kind: noise,
+      filter: band,
+      cutoff: "1200 + 3000 * exp(-30 * t)",
+      q: 0.7,
+      envelope: { attack: 0, decay: 0.18, sustain: 0 },
+    }
+  hat: { kind: noise, filter: high, cutoff: 8000, envelope: { attack: 0, decay: 0.05, sustain: 0 } }
+  bass:
+    {
+      kind: fm,
+      ratio: 1,
+      index: "2.5 * exp(-6 * t)",
+      envelope: { attack: 0.005, decay: 0.4, sustain: 0.6, release: 0.08 },
+    }
+  # Slow and soft: it holds the chords.
+  pad:
+    {
+      kind: additive,
+      partials: [1, 0.4, 0.25, 0.1],
+      envelope: { attack: 0.3, decay: 1, sustain: 0.7, release: 0.5 },
+    }
+  pluck: { kind: resonator, modes: [1, 2, 3, 4, 5], decay: 0.9, envelope: { release: 0.2 } }
+  tune:
+    {
+      kind: fm,
+      ratio: 2,
+      index: "1.5 * exp(-4 * t)",
+      envelope: { attack: 0.01, decay: 0.6, sustain: 0.5, release: 0.25 },
+    }
+
+parts:
+  # A part plays one note at a time, so three parts make the chords. One hit and one note per bar.
+  - id: pad-low
+    sound: pad
+    gain: 0.5
+    pan: -0.3
+    to: 72
+    rhythm: { rule: steps, pattern: x, step: 4, gate: 1 }
+    melody: { rule: notes, notes: [A3, A3, G3, G3] }
+  - id: pad-middle
+    sound: pad
+    gain: 0.45
+    to: 72
+    rhythm: { rule: steps, pattern: x, step: 4, gate: 1 }
+    melody: { rule: notes, notes: [C4, C4, C4, B3] }
+  - id: pad-high
+    sound: pad
+    gain: 0.4
+    pan: 0.3
+    to: 72
+    rhythm: { rule: steps, pattern: x, step: 4, gate: 1 }
+    melody: { rule: notes, notes: [E4, F4, E4, D4] }
+
+  # 8 hits per bar, so 8 notes for each chord.
+  - id: arp
+    sound: pluck
+    gain: 0.6
+    pan: 0.35
+    blocks: [{ from: 0, to: 32 }, { from: 48, to: 72 }]
+    rhythm: { rule: steps, pattern: "x.x.x.x.x.x.x.x.", gate: 0.8 }
+    melody:
+      rule: notes
+      notes:
+        - A3
+        - E4
+        - A4
+        - C5
+        - A4
+        - E4
+        - C4
+        - E4
+        - A3
+        - F4
+        - A4
+        - C5
+        - A4
+        - F4
+        - C4
+        - F4
+        - G3
+        - E4
+        - G4
+        - C5
+        - G4
+        - E4
+        - C4
+        - E4
+        - G3
+        - D4
+        - G4
+        - B4
+        - G4
+        - D4
+        - B3
+        - D4
+
+  # 6 hits per bar, so 6 notes for each chord.
+  - id: bass
+    sound: bass
+    gain: 0.8
+    from: 16
+    to: 72
+    rhythm: { rule: steps, pattern: "X..x..x.X..x..x.", gate: 0.8 }
+    melody:
+      rule: notes
+      notes: [A1, A1, E2, A1, A1, E2, F1, F1, C2, F1, F1, C2, C2, C2, G2, C2, C2, G2, G1, G1, D2, G1, G1, D2]
+
+  - id: kick
+    sound: kick
+    gain: 0.8
+    from: 16
+    to: 64
+    rhythm: { rule: steps, pattern: "X...x...X..x...." }
+    melody: { rule: notes, notes: [A1] }
+  - id: hat
+    sound: hat
+    gain: 0.45
+    pan: 0.2
+    from: 16
+    to: 64
+    rhythm: { rule: euclidean, pulses: 11, steps: 16 }
+    melody: { rule: notes, notes: [A5] }
+  # The snare waits for the chorus, so the chorus feels bigger.
+  - id: snare
+    sound: snare
+    gain: 0.7
+    from: 32
+    to: 64
+    rhythm: { rule: steps, pattern: "....X.......X..." }
+    melody: { rule: notes, notes: [A3] }
+
+  # The tune: two bars that ask and two that answer. The block repeats it, so that it is remembered.
+  - id: tune
+    sound: tune
+    gain: 0.75
+    from: 32
+    to: 64
+    rhythm: { rule: steps, pattern: "X..x..x.x...x...X..x..x.x......." }
+    melody:
+      rule: notes
+      notes: [E4, A4, C5, E5, C5, A4, C5, A4, F4, E4, G4, C5, E5, D5, D5, B4, A4, G4]
+
+  # The ending: one long chord, one bar after everything else stopped moving.
+  - id: end-low
+    sound: pad
+    gain: 0.7
+    from: 72
+    to: 75
+    rhythm: { rule: steps, pattern: X, step: 4 }
+    melody: { rule: notes, notes: [A2] }
+  - id: end-middle
+    sound: pad
+    gain: 0.5
+    pan: -0.3
+    from: 72
+    to: 75
+    rhythm: { rule: steps, pattern: X, step: 4 }
+    melody: { rule: notes, notes: [C4] }
+  - id: end-high
+    sound: pluck
+    gain: 0.7
+    pan: 0.3
+    from: 72
+    to: 75
+    rhythm: { rule: steps, pattern: X, step: 4 }
+    melody: { rule: notes, notes: [E4] }
