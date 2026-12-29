@@ -2,7 +2,8 @@
 // Describes a Flipbook song in numbers, for someone who cannot hear it. It writes no files.
 // Usage: node measure-song.mjs [song folder or .score.yml] [--json]
 import { execFileSync } from "node:child_process";
-import { createRequire } from "node:module";
+import { existsSync } from "node:fs";
+import { homedir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -10,28 +11,19 @@ const args = process.argv.slice(2);
 const json = args.includes("--json");
 const target = path.resolve(args.find((arg) => !arg.startsWith("--")) ?? ".");
 
-/** Score is next to the song's project, or installed for the whole computer. */
+/**
+ * Uses only the Score installed for the whole computer, never one in the song's folder: measuring a
+ * song must not run its project's code. The `flipbook` command follows the same rule.
+ */
 async function loadScorePackage() {
-  const places = [process.cwd(), target];
-  try {
-    places.push(path.dirname(execFileSync("npm", ["root", "-g"], { encoding: "utf8" }).trim()));
-  } catch {
-    // Without npm, only the folders above are searched.
-  }
-  for (const place of places) {
-    for (const from of [place, path.join(place, "node_modules")]) {
-      try {
-        const manifest = createRequire(path.join(from, "x.js")).resolve("@flipbook-md/score/package.json");
-        const score = await import(pathToFileURL(path.join(path.dirname(manifest), "dist/index.js")).href);
-        const [major, minor] = score.version.split(".").map(Number);
-        if (major > 0 || minor >= 3) return score;
-        throw new Error(`Flipbook Score ${score.version} is too old. Run: npm install -g @flipbook-md/score@latest`);
-      } catch (error) {
-        if (!["MODULE_NOT_FOUND", "ERR_MODULE_NOT_FOUND"].includes(error.code)) throw error;
-      }
-    }
-  }
-  throw new Error("Flipbook Score was not found. Install it with: npm install -g @flipbook-md/score@latest");
+  const update = "Run: npm install -g @flipbook-md/score@latest";
+  const root = execFileSync("npm", ["root", "-g"], { encoding: "utf8", cwd: homedir() }).trim();
+  const main = path.join(root, "@flipbook-md/score/dist/index.js");
+  if (!existsSync(main)) throw new Error(`Flipbook Score was not found. ${update}`);
+  const score = await import(pathToFileURL(main).href);
+  const [major, minor] = score.version.split(".").map(Number);
+  if (major === 0 && minor < 3) throw new Error(`Flipbook Score ${score.version} is too old. ${update}`);
+  return score;
 }
 
 const NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
