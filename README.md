@@ -12,10 +12,13 @@ Agent skills for [Flipbook MD](https://github.com/FlipbookMD-HQ/flipbook-md) and
 | `present-deck` | Open a deck with `flipbook show`. |
 | `export-deck` | Export PNG images or an MP4. Reads `explain-deck` for presets. |
 | `flipbook-studio` | Run the visual editor. |
+| `write-song` | Write a song with [Flipbook Score](https://github.com/FlipbookMD-HQ/flipbook-score) and export it as audio. |
 
 `explain-deck` is the contract for `presentation.yml`, slides, themes, kits, and export presets. The other skills point at it instead of repeating those rules.
 
 The contract matches the `flipbook` CLI 0.14.0 (`flipbook-md` on npm, `@flipbook-md/core` 0.24.0) and Studio 0.5.0. The slide files are the same.
+
+`write-song` has its own contract, which matches `@flipbook-md/score` 0.3.0 and the `flipbook` CLI 0.15.1. It carries a script and an example, so copy its whole folder.
 
 ## Install
 
